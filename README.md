@@ -110,6 +110,25 @@ echo Verta::parse('1401-05-24 14:12:32')->datetime(); //2022-08-15 00:00:00
 echo now()->toJalali(); //1401-05-24 00:00:00
 ```
 
+#### Using Verta in Laravel tests with a frozen clock
+
+Calling `verta()` without a date reads the system clock. Laravel's
+`travelTo()` freezes the clock used by `now()`, so pass that value
+explicitly when your code needs the current Jalali date.
+
+```php
+$this->travelTo(\Illuminate\Support\Carbon::parse('2024-03-19 20:30:00', 'UTC'));
+
+try {
+    $this->assertSame(
+        '1403-01-01',
+        verta(now('Asia/Tehran'))->format('Y-m-d')
+    );
+} finally {
+    $this->travelBack();
+}
+```
+
 #### Jalali to Carbon
 <p>change jalali to gregorian and reverse</p>
 
